@@ -21,7 +21,6 @@ hdns.ksyun.com
 hmma.baidu.com
 js.users.51.la
 log.mmstat.com
-tp2p.kg.qq.com
 www.clarity.ms
 +.hola.hk
 +.hola.ph
@@ -143,7 +142,6 @@ track.tiara.daum.net
 +.net.mydays.de
 +.newzgames.com
 +.notifysrv.com
-+.p2ptun.qq.com
 +.sentiance.com
 +.serverbid.com
 +.smartlook.com
