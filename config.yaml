@@ -37,7 +37,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -71,7 +71,6 @@ tasks:
       # 替换与跳过逻辑
       rules_map = {
           ".xx.fbcdn.net.iberostar.com": "+.xx.fbcdn.net.iberostar.com",
-          ".wns.windows.com":            "+.wns.windows.com",
           ".p2l.info":                   "+.p2l.info",
           ".wo.com.cn":                  None,  
           ".apps.iocnt.de":              "+.apps.iocnt.de" 
@@ -124,7 +123,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -158,7 +157,6 @@ tasks:
       # 替换与跳过逻辑
       rules_map = {
           ".xx.fbcdn.net.iberostar.com": "+.xx.fbcdn.net.iberostar.com",
-          ".wns.windows.com":            "+.wns.windows.com",
           ".p2l.info":                   "+.p2l.info",
           ".wo.com.cn":                  None,  
           ".apps.iocnt.de":              "+.apps.iocnt.de" 
@@ -189,6 +187,7 @@ tasks:
       - "https://ruleset.skk.moe/Clash/non_ip/sogouinput.txt"
       - "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list"
       - "https://ruleset.skk.moe/Clash/non_ip/reject.txt"
+      - "https://ruleset.skk.moe/Clash/ip/reject.txt"
 
   pDNSleak:
     format: "mrs"
@@ -206,7 +205,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -255,7 +254,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -304,7 +303,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -353,7 +352,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -405,7 +404,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -444,6 +443,7 @@ tasks:
     src:
       - "https://rule.kelee.one/Clash/Direct.yaml"
       - "https://rule.kelee.one/Clash/WeChat.yaml"
+      - "https://rule.kelee.one/Clash/XiaoHongShu.yaml"
       - "https://raw.githubusercontent.com/Arlia-Etoile/Diversion-Rule-List/refs/heads/legacy/yaml/JailbreakRepoCN.yaml"
   
   Bank_CN:
@@ -472,7 +472,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -539,6 +539,7 @@ tasks:
       - "https://raw.githubusercontent.com/Arlia-Etoile/Diversion-Rule-List/refs/heads/legacy/yaml/JailbreakRepo.yaml"
       - "https://raw.githubusercontent.com/Arlia-Etoile/Diversion-Rule-List/refs/heads/legacy/yaml/Proxy%2B.yaml"
       - "https://rule.kelee.one/Clash/Notion.yaml"
+      - "https://rule.kelee.one/Clash/Line.yaml"
       
     custom_script: |
       import re
@@ -550,7 +551,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -628,7 +629,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -691,7 +692,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -740,7 +741,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -797,7 +798,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -854,7 +855,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -903,7 +904,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -961,7 +962,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1020,7 +1021,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1076,7 +1077,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1131,7 +1132,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1186,7 +1187,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1241,7 +1242,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1296,7 +1297,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1351,7 +1352,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1406,7 +1407,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1455,7 +1456,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1504,7 +1505,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1553,7 +1554,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1608,7 +1609,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)
@@ -1663,7 +1664,7 @@ tasks:
           d_upper = d.upper()
           
           # 1. 将包含 IP 相关关键字直接踢出
-          if "IP-CIDR" in d_upper or "IP-ASN" in d_upper or "GEOIP" in d_upper:
+          if re.match(r'^\W*(IP-CIDR6?|IP-ASN|GEOIP),', d_upper):
               continue
           
           # 2. 洗白 Classical 格式 (把 DOMAIN-SUFFIX,abc.com 变成 +.abc.com)

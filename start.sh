@@ -151,6 +151,8 @@ for task in $task_names; do
     echo "字典序排序、去重 (基础清理)"
     # 同时去掉行尾注释 (例如 "DOMAIN,a.com # 说明" 或 "DOMAIN,a.com // 说明")
     sed -i -e '/^[[:space:]]*#/d' -e 's@[[:space:]]\{1,\}\(#\|//\).*$@@' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*//;s/[[:space:]]*$//' "$work_dir/tmp.txt"
+    # 补全单个 IP 缺少的掩码，并剔除带路径的域名规则 (客户端会判为无效或永远匹配不到)
+    sed -i -E -e 's@^(IP-CIDR,[0-9.]+)(,|$)@\1/32\2@' -e 's@^(IP-CIDR6,[0-9A-Fa-f:]+)(,|$)@\1/128\2@' -e '/^DOMAIN(-SUFFIX)?,[^,]*\//d' "$work_dir/tmp.txt"
     sort -u "$work_dir/tmp.txt" -o "$work_dir/tmp.txt"
 
     echo "-> 执行纯整合：合并到 ${base_task} 的 .yaml 和 .lsr 中"
