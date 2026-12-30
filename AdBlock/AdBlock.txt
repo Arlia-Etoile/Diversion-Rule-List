@@ -36389,7 +36389,6 @@ geotargetly-1a441.appspot.com
 gfaf-banners.s3.amazonaws.com
 iacpromotion.s3.amazonaws.com
 mailing.enews.extremetech.com
-mdn.alipayobjects.com/ad_mgr/
 miner-deu-1.inf.nimiq.network
 miner-deu-2.inf.nimiq.network
 miner-deu-3.inf.nimiq.network

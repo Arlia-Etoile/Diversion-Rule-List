@@ -248,11 +248,11 @@ httpdns-ocloud.heytapmobile.com
 httpdns.platform.dbankcloud.com
 +.resolver.gslb.mi-idc.com
 httpdns-euex-push.heytapmobile.com
+browsercfg-drcn.cloud.dbankcloud.cn
 +.telemetry-coverage.mozilla.org
 httpdns-browser.platform.dbankcloud.cn
 +.incoming-telemetry.thunderbird.net
 +.classify-client.services.mozilla.com
-browsercfg-drcn.cloud.dbankcloud.cn // 甚至想 DOMAIN-KEYWORD
 +.xx.fbcdn.net.iberostar.com
 +.wns.windows.com
 +.p2l.info
