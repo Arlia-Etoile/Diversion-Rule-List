@@ -33,6 +33,7 @@ ocsp.pki.goog
 +.go.dev
 +.goo.gl
 +.gv.com
++.lin.ee
 +.ok.gle
 +.tr.com
 +.v8.dev
@@ -58,6 +59,7 @@ getsession.org
 +.hey.gle
 +.iam.soy
 +.ibm.com
++.line.me
 +.near.by
 +.nyt.com
 +.nyt.net
@@ -92,6 +94,7 @@ repo.keycap.one
 +.hwgo.com
 +.like.com
 +.meet.new
++.naver.jp
 +.nest.com
 +.nytcn.me
 +.pki.goog
@@ -281,6 +284,7 @@ repo.anthopak.dev
 +.gsuite.com
 +.j2objc.org
 +.kaggle.com
++.nhncorp.jp
 +.notion.com
 +.notion.new
 +.nytimg.com
@@ -459,6 +463,8 @@ redirector.gvt1.com
 +.google.co.zm
 +.google.co.zw
 +.hindiweb.com
++.line-cdn.net
++.linecorp.com
 +.nytchina.com
 +.nytstyle.com
 +.openweave.io
@@ -565,6 +571,8 @@ voice.telephony.goog
 +.gridaware.app
 +.impermium.com
 +.lanternal.com
++.line-apps.com
++.line-scdn.net
 +.macrumors.com
 +.myoctocat.com
 +.neverware.com

@@ -254,6 +254,5 @@ httpdns-browser.platform.dbankcloud.cn
 +.incoming-telemetry.thunderbird.net
 +.classify-client.services.mozilla.com
 +.xx.fbcdn.net.iberostar.com
-+.wns.windows.com
 +.p2l.info
 +.apps.iocnt.de

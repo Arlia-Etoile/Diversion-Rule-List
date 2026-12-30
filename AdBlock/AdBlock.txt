@@ -6332,6 +6332,8 @@ genieessp.jp
 geo.kaloo.ga
 geobytes.com
 geofamily.ru
+geoip-db.com
+geoip-js.com
 geranew.info
 getgamers.eu
 getmyads.com
@@ -9175,6 +9177,8 @@ fpfivothg.com
 fpoxpjpxn.com
 fqhltvwpl.com
 fqkvanldq.com
+freegeoip.app
+freegeoip.net
 freestats.biz
 freestats.com
 freestats.net
@@ -26584,6 +26588,8 @@ zubovskaya-banya.ru
 +.gelinboer.cn
 +.geo.6play.fr
 +.geo.hltv.org
++.geoip.al.com
++.geoip.nj.com
 +.gets.faz.net
 +.gg.51cto.com
 +.gg.cs090.com
@@ -29953,6 +29959,7 @@ zhangyunxiawinner.top
 +.gen.alicdn.com
 +.geo.battle.net
 +.geo2.adobe.com
++.geoip.nola.com
 +.get.thefile.me
 +.get3.adobe.com
 +.gfh.ahfzly.com
@@ -31279,6 +31286,7 @@ xz.tongji.shouji56.com
 +.gdlvbiaokeji.cn
 +.gdmconvtrck.com
 +.geo.q5media.net
++.geoip.mlive.com
 +.gesymphone.site
 +.gg.amblrgg.live
 +.gg.blueidea.com
@@ -32336,6 +32344,7 @@ zumcontentdelivery.info
 +.gen.etherscan.io
 +.geo.metronews.ca
 +.geodestricy.site
++.geoip.silive.com
 +.getrockerbox.com
 +.gflnzl1vqntw.com
 +.gfx.infomine.com
@@ -34276,6 +34285,11 @@ zvsuhljiha-a.akamaihd.net
 +.game.res.meizu.com
 +.gcapi.sy.kugou.com
 +.geo.cliphunter.com
++.geoip.gulflive.com
++.geoip.inquirer.net
++.geoip.masslive.com
++.geoip.pennlive.com
++.geoip.syracuse.com
 +.gnar.grammarly.com
 +.go.hangzhou.com.cn
 +.gobba.myeffect.net
@@ -34939,6 +34953,7 @@ yieldmanager.edgesuite.net
 +.galaxy.sogoucdn.com
 +.gas.data.pplive.com
 +.gedspecificano.info
++.geoip.cleveland.com
 +.gg1.mengchongzu.com
 +.gmonitor.aliimg.com
 +.greenbetterkids.com
@@ -35457,6 +35472,7 @@ zyrdu.cruisingsmallship.com
 +.gccode.gongchang.com
 +.gekko.spiceworks.com
 +.geo.homepage-web.com
++.geoip.oregonlive.com
 +.getnormalizedurl.com
 +.glbdns.microsoft.com
 +.gontent.steamplay.me
@@ -35997,6 +36013,8 @@ www.volleyball-doppeldorf.de
 +.fzz.cloud.1234507.com
 +.gashot.yurivideos.com
 +.geobanner.passion.com
++.geoip-lookup.vice.com
++.geoip.viamichelin.com
 +.glogger.inspcloud.com
 +.gnativestreesaga.site
 +.googlesyndication.com
@@ -37206,6 +37224,7 @@ wxa79ef55c1a84e284.wx.ckjr001.com
 +.f3.mi-stat.gslb.mi-idc.com
 +.finding.hardwareheaven.com
 +.geobanner.friendfinder.com
++.geoip.lehighvalleylive.com
 +.geoshopping.nzherald.co.nz
 +.gjreg.code.weddingeeos.com
 +.hermes.theglobeandmail.com
@@ -37640,6 +37659,5 @@ qdlhprdtwhvgxuzklovisrdbkhptpfarrbcmtrxbzlvhygqisv.com
 +.a04296f070c0146f314d-0dcad72565cb350972beb3666a86f246.r50.cf5.rackcdn.com
 +.hawkeye-data-production.sciencemag.org.s3-website-us-east-1.amazonaws.com
 +.xx.fbcdn.net.iberostar.com
-+.wns.windows.com
 +.p2l.info
 +.apps.iocnt.de
