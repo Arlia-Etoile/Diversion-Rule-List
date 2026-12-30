@@ -26,6 +26,7 @@
 | `ClaudeAI` | `MRS` | https://r.arlia.cn.mt/mrs/ClaudeAI/ClaudeAI.mrs |
 | `Direct` | `MRS` | https://r.arlia.cn.mt/mrs/Direct/Direct.mrs |
 | `Direct_Classical` | `YAML` | https://r.arlia.cn.mt/mrs/Direct/Direct_Classical.yaml |
+| `GamePF-IP` | `MRS` | https://r.arlia.cn.mt/mrs/GamePF/GamePF-IP.mrs |
 | `GamePF` | `MRS` | https://r.arlia.cn.mt/mrs/GamePF/GamePF.mrs |
 | `GamePF_Classical` | `YAML` | https://r.arlia.cn.mt/mrs/GamePF/GamePF_Classical.yaml |
 | `Hoyoverse-IP` | `MRS` | https://r.arlia.cn.mt/mrs/Hoyoverse/Hoyoverse-IP.mrs |
