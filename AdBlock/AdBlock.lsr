@@ -12786,7 +12786,6 @@ DOMAIN,mdgpupricqpmy.com
 DOMAIN,mdialog.com
 DOMAIN,mdlsrv.com
 DOMAIN,mdmupsmel.com
-DOMAIN,mdn.alipayobjects.com/ad_mgr/
 DOMAIN,mdn1.phluantmobile.net
 DOMAIN,mdn2.phluantmobile.net
 DOMAIN,mdn2015x1.com
@@ -38105,5 +38104,5 @@ IP-CIDR,69.28.57.245/32,no-resolve
 IP-CIDR,74.117.182.77/32,no-resolve
 IP-CIDR,78.140.131.214/32,no-resolve
 IP-CIDR6,2402:db40:5100:1011::5/128,no-resolve
-IP-CIDR6,2408:8710:1020:fd00:3::3ed
-IP-CIDR6,2408:8710:20:1171:3::3f2
+IP-CIDR6,2408:8710:1020:fd00:3::3ed/128
+IP-CIDR6,2408:8710:20:1171:3::3f2/128
