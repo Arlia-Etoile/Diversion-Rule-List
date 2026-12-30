@@ -1532,6 +1532,11 @@ tasks:
               continue
               
           filtered_domains.append(d)
+
+      domains = filtered_domains
+      
+      print(f"  -> 清洗完成，处理后数量: {len(domains)}")
+
   iCloud:
     format: "mrs"
     type: "domain"

@@ -6,6 +6,9 @@ on:
     # 表达式生成 https://crontab.guru/
     - cron: "45 19 * * *" #北京时间上午3点45分
   push:
+    # 只在 main 上触发：脚本会直接发布到 mrs / yaml / lsr，其他分支不应触发
+    branches:
+      - main
     paths:
       - ".github/workflows/mrs.yml"
       - "start.sh"

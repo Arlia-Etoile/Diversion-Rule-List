@@ -16,6 +16,27 @@ for cmd in yq jq curl wget gunzip sha256sum; do
     fi
 done
 
+# 带重试的下载：上游偶尔会短暂失败，不应让整次更新中断
+fetch() {
+    local url="$1" out="$2" attempt
+    for attempt in 1 2 3 4 5; do
+        if wget --user-agent="$WGET_UA" --tries=1 --timeout=30 -q -O "$out" "$url"; then
+            return 0
+        fi
+        if [ "$attempt" -lt 5 ]; then
+            echo "  -> 第 $attempt 次下载失败，稍后重试: $url"
+            sleep $((attempt * 5))
+        fi
+    done
+    return 1
+}
+
+# 原地去重并保留首次出现的顺序 (X 与 X-IP 任务会写入同一个文件)
+dedupe() {
+    awk '!seen[$0]++' "$1" > "$1.dedupe"
+    mv "$1.dedupe" "$1"
+}
+
 work_dir=$(yq -r '.work_dir' "$config_file")
 rm -rf "$work_dir" || true
 mkdir -p "$work_dir"
@@ -56,7 +77,10 @@ if [ -z "$download_url" ] || [ "$download_url" == "null" ]; then
 fi
 
 echo "开始下载 Mihomo..."
-wget -q -O "$work_dir/mihomo.gz" "$download_url"
+if ! fetch "$download_url" "$work_dir/mihomo.gz"; then
+    echo "错误: Mihomo 下载失败！"
+    exit 1
+fi
 
 actual_digest=$(sha256sum "$work_dir/mihomo.gz" | awk '{print $1}')
 if [ "$actual_digest" != "$expected_digest" ]; then
@@ -96,7 +120,7 @@ for task in $task_names; do
         filename=$(basename "$url")
         download_path="$work_dir/$filename"
         
-        if ! wget --user-agent="$WGET_UA" -q -O "$download_path" "$url"; then
+        if ! fetch "$url" "$download_path"; then
             echo "错误: 下载失败 $url，退出..."
             exit 1
         fi
@@ -125,7 +149,8 @@ for task in $task_names; do
     mkdir -p "$dir_mrs" "$dir_yaml" "$dir_lsr"
 
     echo "字典序排序、去重 (基础清理)"
-    sed -i -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*//;s/[[:space:]]*$//' "$work_dir/tmp.txt"
+    # 同时去掉行尾注释 (例如 "DOMAIN,a.com # 说明" 或 "DOMAIN,a.com // 说明")
+    sed -i -e '/^[[:space:]]*#/d' -e 's@[[:space:]]\{1,\}\(#\|//\).*$@@' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*//;s/[[:space:]]*$//' "$work_dir/tmp.txt"
     sort -u "$work_dir/tmp.txt" -o "$work_dir/tmp.txt"
 
     echo "-> 执行纯整合：合并到 ${base_task} 的 .yaml 和 .lsr 中"
@@ -138,11 +163,13 @@ for task in $task_names; do
     fi
     # 使用追加 (>>) 而不是覆盖 (>)，把规则接在后面
     sed "s/^/  - '/; s/$/'/" "$work_dir/tmp.txt" >> "$file_yaml"
+    dedupe "$file_yaml"
     
     # 2. 生成或追加 lsr
     file_lsr="$dir_lsr/${base_task}.lsr"
     # 同样使用追加
     cat "$work_dir/tmp.txt" >> "$file_lsr"
+    dedupe "$file_lsr"
 
     # 3. 将后续 MRS 流程的输出路径指向共享的 mrs 专属文件夹
     # MRS 因为要区分编译类型，文件名依旧保留 $task (如 AdBlock.mrs 和 AdBlock-IP.mrs 不会覆盖)
@@ -174,6 +201,7 @@ for task in $task_names; do
         fi
 
     sort -u "$work_dir/other_rules.tmp" >> "$classical_file"
+    dedupe "$classical_file"
     fi
 
     task_type=$(yq -r ".tasks.$task.type" "$config_file")
@@ -288,7 +316,15 @@ try:
             exec(custom_code, exec_globals, exec_locals)
             domains = exec_locals['domains']
         except Exception as e:
-            pass
+            # 清洗失败时停止，避免把未清洗的规则发布出去
+            print(f"自定义脚本执行失败: {e}")
+            sys.exit(1)
+
+    # 域名规则集只接受纯域名，带路径、逗号或空格的条目无法匹配，剔除并提示
+    invalid = [d for d in domains if re.search(r'[/,\s]', d)]
+    for d in invalid:
+        print(f"  -> [忽略] 无效域名: {d}")
+    domains = [d for d in domains if not re.search(r'[/,\s]', d)]
 
     with open(output_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write("\n".join(domains))
